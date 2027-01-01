@@ -46,7 +46,7 @@ REM /Fo  : Output directory for object files
 REM /Fe  : Name of the executable
 REM /std:c++17 : Use C++17 standard (optional but good practice)
 
-set SOURCE_FILES=cpps\\main.cpp cpps\\utils.cpp cpps\\modules.cpp
+set SOURCE_FILES=sources\\main.cpp sources\\utils.cpp sources\\modules.cpp
 set LIBS=ws2_32.lib iphlpapi.lib advapi32.lib shlwapi.lib netapi32.lib shell32.lib
 
 REM Use /MT to statically link the C/C++ runtime into the EXE (no MSVCRT DLL dependency)

@@ -9,9 +9,9 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 # Add the executable
 add_executable(kamos
-    cpps/main.cpp
-    cpps/utils.cpp
-    cpps/modules.cpp
+    sources/main.cpp
+    sources/utils.cpp
+    sources/modules.cpp
 )
 
 # Include directories
