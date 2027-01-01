@@ -188,12 +188,16 @@ void EnumNetworkAdapters() {
 }
 
 // process leri listeler
+// The process could not be opened, so its level is not known.
+static const DWORD INTEGRITY_UNREADABLE = 0xFFFFFFFF;
+
 std::string GetIntegrityLevel(DWORD dwIntegrity) {
-    if (dwIntegrity < 0x1000) return "System";
-    if (dwIntegrity < 0x2000) return "High";
-    if (dwIntegrity < 0x3000) return "Medium";
-    if (dwIntegrity < 0x4000) return "Low";
-    return "Unknown";
+    if (dwIntegrity == INTEGRITY_UNREADABLE) return "n/a";
+    if (dwIntegrity >= SECURITY_MANDATORY_SYSTEM_RID) return "System";
+    if (dwIntegrity >= SECURITY_MANDATORY_HIGH_RID) return "High";
+    if (dwIntegrity >= SECURITY_MANDATORY_MEDIUM_RID) return "Medium";
+    if (dwIntegrity >= SECURITY_MANDATORY_LOW_RID) return "Low";
+    return "Untrusted";
 }
 
 void EnumProcesses() {
@@ -214,7 +218,7 @@ void EnumProcesses() {
 
     if (Process32FirstW(hProcessSnap, &pe32)) {
         do {
-            DWORD integrity = 0;
+            DWORD integrity = INTEGRITY_UNREADABLE;
             HANDLE hProc = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, pe32.th32ProcessID);
             if (hProc) {
                 HANDLE hToken;
@@ -342,8 +346,10 @@ void ListDirectory(const std::string& dirPath) {
         std::wstring filename = findData.cFileName;
         if (filename != L"." && filename != L"..") {
             std::string filesize;
+            std::string type = "<FILE>";
             if (findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-                filesize = "<DIR>";
+                filesize = "-";
+                type = "<DIR>";
             }
             else {
                 ULONGLONG size = ((ULONGLONG)findData.nFileSizeHigh << 32) | findData.nFileSizeLow;
@@ -351,7 +357,7 @@ void ListDirectory(const std::string& dirPath) {
             }
 
             std::cout << std::left << std::setw(50) << WideToString(filename.c_str())
-                << std::setw(15) << filesize << "<FILE>\n";
+                << std::setw(15) << filesize << type << "\n";
         }
     } while (FindNextFileW(findHandle, &findData));
 
