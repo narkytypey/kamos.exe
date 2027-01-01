@@ -1,6 +1,6 @@
-# kamos
+# kamos.exe: Windows system information through the Windows API
 
-A small C++ command-line tool that shows who you are on a Windows machine and what is around you: token, privileges, groups, network adapters, processes and system details.
+kamos is a small C++ command-line tool that shows who you are on a Windows machine and what is around you: token, privileges, groups, network adapters, processes and system details.
 
 It does the job of `whoami /all`, `ipconfig /all`, `tasklist` and `systeminfo` in one program, by calling the Windows API directly instead of starting those commands. I wrote it to learn how these tools get their answers.
 
